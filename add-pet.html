@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавить объявление - GET PET BACK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/add-pet.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">GET PET BACK</div>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="all-pets.html">Все животные</a></li>
+                <li><a href="search.html">Поиск</a></li>
+                <li><a href="login.html" id="auth-link">Войти</a></li>
+                <li><a href="profile.html" id="profile-link" style="display:none;">Личный кабинет</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container-wide">
+            <div class="add-pet-form-container">
+                <h1>Добавить объявление о найденном животном</h1>
+                
+                <form id="add-pet-form" class="add-pet-form" enctype="multipart/form-data">
+                    <div class="form-columns">
+                        <!-- Левая колонка - Контактная информация -->
+                        <div class="form-column">
+                            <div class="form-section">
+                                <h2>Контактная информация</h2>
+                                
+                                <div class="form-group">
+                                    <label for="name">Имя *</label>
+                                    <input type="text" id="name" name="name" pattern="[А-Яа-яЁё\s\-]+" required>
+                                    <small>Только кириллица, пробелы и дефисы</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="phone">Телефон *</label>
+                                    <input type="tel" id="phone" name="phone" pattern="[\+\d]+" required>
+                                    <small>Только цифры и знак +</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email">Email *</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                            </div>
+
+                            <!-- Опция регистрации -->
+                            <div class="form-section">
+                                <h2>Регистрация аккаунта</h2>
+                                
+                                <div class="form-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="register" value="0" checked>
+                                        <span class="radio-custom"></span>
+                                        <span class="radio-text">Только добавить объявление</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="register" value="1">
+                                        <span class="radio-custom"></span>
+                                        <span class="radio-text">Добавить объявление и зарегистрировать аккаунт</span>
+                                    </label>
+                                </div>
+
+                                <!-- Поля для пароля -->
+                                <div id="password-fields" class="password-fields">
+                                    <div class="form-group">
+                                        <label for="password">Пароль *</label>
+                                        <input type="password" id="password" name="password" minlength="7">
+                                        <small>Не менее 7 символов, 1 цифра, 1 строчная и 1 заглавная буква</small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="password_confirmation">Подтверждение пароля *</label>
+                                        <input type="password" id="password_confirmation" name="password_confirmation">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Правая колонка - Информация о животном -->
+                        <div class="form-column">
+                            <div class="form-section">
+                                <h2>Информация о животном</h2>
+                                
+                                <div class="form-group">
+                                    <label for="kind">Вид животного *</label>
+                                    <input type="text" id="kind" name="kind" required placeholder="Например: кошка, собака">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="district">Район *</label>
+                                    <select id="district" name="district" required>
+                                        <option value="">Выберите район</option>
+                                        <option value="Адмиралтейский">Адмиралтейский</option>
+                                        <option value="Василеостровский">Василеостровский</option>
+                                        <option value="Центральный">Центральный</option>
+                                        <option value="Петроградский">Петроградский</option>
+                                        <option value="Приморский">Приморский</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="petName">Кличка животного</label>
+                                    <input type="text" id="petName" name="petName" placeholder="Если известна">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="mark">Клеймо</label>
+                                    <input type="text" id="mark" name="mark" placeholder="Если есть">
+                                    <small>Необязательное поле</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="description">Описание *</label>
+                                    <textarea id="description" name="description" rows="6" required placeholder="Опишите животное: внешний вид, поведение, особые приметы, где нашли..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Фотографии -->
+                            <div class="form-section">
+                                <h2>Фотографии</h2>
+                                
+                                <div class="photos-grid">
+                                    <div class="photo-upload">
+                                        <label for="photo1" class="photo-label">
+                                            <span class="photo-icon">📷</span>
+                                            <span class="photo-text">Фото 1 *</span>
+                                            <small>Обязательное</small>
+                                        </label>
+                                        <input type="file" id="photo1" name="photo1" accept="image/*">
+                                        <div class="photo-preview" id="preview1"></div>
+                                    </div>
+
+                                    <div class="photo-upload">
+                                        <label for="photo2" class="photo-label">
+                                            <span class="photo-icon">📷</span>
+                                            <span class="photo-text">Фото 2</span>
+                                            <small>Дополнительное</small>
+                                        </label>
+                                        <input type="file" id="photo2" name="photo2" accept="image/*">
+                                        <div class="photo-preview" id="preview2"></div>
+                                    </div>
+
+                                    <div class="photo-upload">
+                                        <label for="photo3" class="photo-label">
+                                            <span class="photo-icon">📷</span>
+                                            <span class="photo-text">Фото 3</span>
+                                            <small>Дополнительное</small>
+                                        </label>
+                                        <input type="file" id="photo3" name="photo3" accept="image/*">
+                                        <div class="photo-preview" id="preview3"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Согласие и кнопка -->
+                    <div class="form-actions">
+                        <div class="form-group consent-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="confirm" name="confirm" value="1" required>
+                                <span class="checkbox-custom"></span>
+                                <span class="checkbox-text">Я согласен на обработку персональных данных *</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-large">Добавить объявление</button>
+                    </div>
+                </form>
+
+                <div id="message" class="message"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/add-pet.js"></script>
+</body>
+</html>
